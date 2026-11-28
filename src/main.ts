@@ -328,6 +328,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <section class="panel" id="exhibit-5">
       <h2>Exhibit 5: Live Throughput Benchmark</h2>
       <p class="predict">Predict: which wins in a browser &mdash; this pure-TypeScript AEGIS or the browser's native AES-GCM? Both runs draw a fresh random nonce for each encryption. Elapsed time includes nonce generation and browser scheduling. A native AEGIS implementation would need a separate measurement.</p>
+      <p class="note">The teaching AES round indexes its substitution table using a state byte. That memory access depends on the data. Web Crypto may use AES hardware instructions. These throughput numbers measure the two implementations on this device and cannot establish constant-time execution.</p>
       <button id="benchmark-btn" type="button">Run Benchmark</button>
       <pre id="benchmark-log" class="status" role="status" aria-live="polite">Not started.</pre>
       <div id="benchmark-chart" class="chart"></div>
@@ -336,15 +337,16 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <section class="panel" id="exhibit-6">
       <h2>Exhibit 6: Why This Matters</h2>
       <p>AEGIS has implementations across the ecosystem &mdash; including libsodium and the Zig standard library &mdash; and is of active interest for high-throughput systems where AES hardware acceleration is available. <a href="${SPEC_URL}" target="_blank" rel="noopener">RFC 10032</a> was published in September 2026 as an IRTF Informational RFC reflecting CFRG consensus, not an Internet Standard. A <a href="https://datatracker.ietf.org/doc/draft-denis-tls-aegis/" target="_blank" rel="noopener">companion individual draft</a> defines AEGIS cipher suites for TLS 1.3, DTLS 1.3, and QUIC, and the <a href="https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4" target="_blank" rel="noopener">IANA TLS Cipher Suites registry</a> carries two code points for it &mdash; TLS_AEGIS_256_SHA512 (0x13,0x06) and TLS_AEGIS_128L_SHA256 (0x13,0x07) &mdash; both marked Recommended: N, which per <a href="https://www.rfc-editor.org/rfc/rfc9847.html#section-3" target="_blank" rel="noopener">RFC 9847 &sect;3</a> means the IETF has not evaluated them and has made no statement about their suitability, not that they are flawed. Registered is not the same as deployed: do not assume a peer supports them.</p>
+      <p class="note">AEGIS-256 uses a 256-bit key. Key length alone does not establish 256 bits of security for every property or data volume. Published linear-bias analysis concerns theoretical distinguishers requiring extremely large amounts of data. The benchmark measures speed. See <a href="https://www.rfc-editor.org/rfc/rfc10032.html#section-9" target="_blank" rel="noopener">RFC 10032 security considerations</a> and <a href="https://eprint.iacr.org/2019/1372" target="_blank" rel="noopener">Analyzing the Linear Keystream Biases in AEGIS</a>.</p>
       <h3>The AEGIS family (<a href="${SPEC_URL}#section-3" target="_blank" rel="noopener">RFC 10032 &sect;3&ndash;5</a>)</h3>
       <div class="table-wrap" role="region" aria-label="AEGIS family comparison table" tabindex="0">
         <table>
           <thead><tr><th>Variant</th><th>Key</th><th>Nonce</th><th>State</th><th>Rate per update</th><th>Design target</th></tr></thead>
           <tbody>
             <tr><td>AEGIS-128L</td><td>128-bit</td><td>128-bit</td><td>8 blocks (1024 bits)</td><td>256 bits</td><td>Fastest single-lane throughput</td></tr>
-            <tr><td><strong>AEGIS-256</strong> (this demo)</td><td>256-bit</td><td>256-bit</td><td>6 blocks (768 bits)</td><td>128 bits</td><td>256-bit security, random-nonce safety</td></tr>
+            <tr><td><strong>AEGIS-256</strong> (this demo)</td><td>256-bit</td><td>256-bit</td><td>6 blocks (768 bits)</td><td>128 bits</td><td>256-bit key and nonce</td></tr>
             <tr><td>AEGIS-128X2 / X4</td><td>128-bit</td><td>128-bit</td><td>2&times; / 4&times; 128L lanes</td><td>512 / 1024 bits</td><td>SIMD parallelism (wide vector registers)</td></tr>
-            <tr><td>AEGIS-256X2 / X4</td><td>256-bit</td><td>256-bit</td><td>2&times; / 4&times; 256 lanes</td><td>256 / 512 bits</td><td>SIMD parallelism at 256-bit security</td></tr>
+            <tr><td>AEGIS-256X2 / X4</td><td>256-bit</td><td>256-bit</td><td>2&times; / 4&times; 256 lanes</td><td>256 / 512 bits</td><td>SIMD parallelism with 256-bit keys</td></tr>
           </tbody>
         </table>
       </div>

@@ -560,3 +560,9 @@ test('nothing marked hidden is painted, at first paint or after a reveal', async
   });
   expect(await painted(), 'setting hidden = true did not hide').toEqual([]);
 });
+
+test('the comparison distinguishes throughput, implementation timing and key length', async ({ page }) => {
+  await loadScenario(page);
+  await expect(page.getByText('These throughput numbers measure', { exact: false })).toContainText('cannot establish constant-time execution');
+  await expect(page.getByText('Key length alone does not establish', { exact: false })).toContainText('theoretical distinguishers');
+});
