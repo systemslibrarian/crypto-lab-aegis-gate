@@ -563,6 +563,24 @@ test('nothing marked hidden is painted, at first paint or after a reveal', async
 
 test('the comparison distinguishes throughput, implementation timing and key length', async ({ page }) => {
   await loadScenario(page);
-  await expect(page.getByText('These throughput numbers measure', { exact: false })).toContainText('cannot establish constant-time execution');
-  await expect(page.getByText('Key length alone does not establish', { exact: false })).toContainText('theoretical distinguishers');
+  const benchmarkNote = page.getByText('These throughput numbers measure', { exact: false });
+  await expect(benchmarkNote).toContainText('cannot establish constant-time execution');
+  await expect(benchmarkNote).toContainText('pure-JavaScript comparison is for AEGIS-128L');
+  await expect(benchmarkNote).toContainText('not benchmark results for this AEGIS-256 code');
+  await expect(benchmarkNote.locator('a')).toHaveAttribute('href', 'https://eprint.iacr.org/2026/1338');
+
+  const securityNote = page.getByText('Within its usage limits', { exact: false });
+  await expect(securityNote).toContainText('at least 128-bit security against forgery');
+  await expect(securityNote).toContainText('squared-correlation contribution about 2−162');
+  await expect(securityNote).toContainText('known- or constant-plaintext blocks');
+  await expect(securityNote).toContainText('aggregated across keys');
+  await expect(securityNote).toContainText('not practical key recovery');
+  await expect(securityNote).toContainText('linear-hull effects');
+  await expect(securityNote.locator('a[href="https://eprint.iacr.org/2019/1372"]')).toHaveCount(1);
+
+  const diagnostic = page.locator('#failure-diagnostic-note');
+  await expect(diagnostic).toContainText('Teaching-only failure diagnostic');
+  await expect(diagnostic).toContainText('release neither unverified plaintext nor the computed authentication tag');
+  await expect(diagnostic).toContainText('returns only null on failure');
+  await expect(diagnostic.locator('a')).toHaveAttribute('href', 'https://www.rfc-editor.org/rfc/rfc10032#section-9.2');
 });
