@@ -17,7 +17,7 @@ import { STATE_BITS, avalancheTrace } from './avalanche';
 import { runComparison, summarizeComparison } from './benchmark';
 import { nonceCollisionProbability } from './birthday';
 import { runConformance } from './conformance';
-import { GUARANTEED_LEAK_BLOCKS, formatPrintable, leakedRunLength, recoverSibling } from './nonce-reuse';
+import { formatPrintable, leakedRunLength, recoverSibling } from './nonce-reuse';
 import { buildShareQuery, parseShareQuery } from './share';
 import { SPEC_URL, SPEC_SECTIONS, type SpecId } from './spec';
 import {
@@ -276,8 +276,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
     <section class="panel" id="exhibit-3">
       <h2>Exhibit 3: The Nonce-Reuse Catastrophe</h2>
-      <p class="note">AEGIS encrypts block <em>i</em> as C<sub>i</sub> = P<sub>i</sub> &#8853; Z<sub>i</sub>, with the keystream Z read from the state before the block's plaintext is folded in. Reuse a key+nonce and both messages start from the <em>same</em> state, so C<sub>A</sub> &#8853; C<sub>B</sub> = P<sub>A</sub> &#8853; P<sub>B</sub> wherever the keystreams still match. The key never breaks &mdash; it just stops mattering.</p>
-      <p class="note">AEGIS is not a pure stream cipher: the keystream never reads S0 and plaintext only enters S0, so the first <strong>two blocks (32 bytes) always leak</strong> as a two-time pad, plus any shared prefix. Once the messages diverge, the plaintext they absorb pushes the states apart and the tail is protected &mdash; but a leaked 32-byte prefix is already game over.</p>
+      <p class="note">AEGIS encrypts block <em>i</em> as C<sub>i</sub> = P<sub>i</sub> &#8853; Z<sub>i</sub>, with the keystream Z read from the state before the block's plaintext is folded in. Reuse a key+nonce and both messages start from the <em>same</em> state, so C<sub>A</sub> &#8853; C<sub>B</sub> = P<sub>A</sub> &#8853; P<sub>B</sub> wherever the keystreams still match.</p>
+      <p class="note">The highlighted prefix is what this known-message exercise recovers. Bytes outside it were not recovered by this exercise. That boundary gives no confidentiality assurance under nonce reuse. <a href="https://www.rfc-editor.org/rfc/rfc10032.html#section-9.1.1">RFC 10032 §9.1.1</a> requires a unique nonce for each encryption under the same key.</p>
       <div class="grid2">
         <label>Message A (attacker knows this one)<textarea id="nr-pt-a" rows="2">Attack at dawn: 06:00hrs, north gate.</textarea></label>
         <label>Message B (the secret)<textarea id="nr-pt-b" rows="2">Attack at dawn: 18:00hrs, south gate.</textarea></label>
@@ -862,17 +862,17 @@ function runNonceReuseDemo(reuseNonce: boolean): void {
       : `<span class="nr-garbage">${escapeHtml(printable.slice(0, overlap))}</span>`;
 
   if (reuseNonce) {
-    verdict.textContent = `KEYSTREAM CANCELLED over the first ${leaked} bytes - an eavesdropper holding only the two ciphertexts reads that much of secret B straight off C_A xor C_B xor A, no key required.`;
+    verdict.textContent = `KEYSTREAM CANCELLED over the first ${leaked} bytes in this known-message exercise.`;
     verdict.className = 'nr-verdict danger';
-    hint.textContent = `The highlighted run is genuinely recovered plaintext; the dim tail is garbage where AEGIS's state had diverged. The first ${GUARANTEED_LEAK_BLOCKS * 16} bytes leak for ANY two messages, more when they share a prefix.`;
+    hint.textContent = 'The highlighted run matches the plaintext. The dim bytes are unrecovered in this exercise. They carry no confidentiality assurance after nonce reuse.';
     nrLog.textContent = `Same key + same nonce -> same starting state. C_A xor C_B = P_A xor P_B for ${leaked} leading bytes.\nSecret B, partially recovered without ever touching the key: see the highlighted run above.`;
   } else {
     // Report the run this click measured. Two independent keystreams still
     // agree on a leading byte about 1 time in 256, so a hardcoded "0 bytes"
     // was a claim the page had not checked.
-    verdict.textContent = `FRESH NONCES - independent keystreams, so nothing systematically cancels (leaked run: ${leaked} byte${leaked === 1 ? '' : 's'}, against ${GUARANTEED_LEAK_BLOCKS * 16} guaranteed under reuse). The same recovery attempt yields pure noise.`;
+    verdict.textContent = `FRESH NONCES - no systematic keystream cancellation (leading match in this run: ${leaked} byte${leaked === 1 ? '' : 's'}).`;
     verdict.className = 'nr-verdict ok';
-    hint.textContent = 'Every byte of the "recovered" row is garbage. One rule - never reuse the pair - is the whole difference between the two buttons.';
+    hint.textContent = 'Any matches in this comparison are incidental. Use a unique nonce for each encryption under the same key.';
     nrLog.textContent =
       'Fresh nonce per message: C_A xor C_B is unrelated to P_A xor P_B, and the recovered row is noise end to end.';
   }

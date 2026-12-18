@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /**
@@ -366,7 +367,7 @@ test('reused nonces leak the guaranteed prefix and recover the secret', async ({
   expect(garbage).not.toBe(secret.slice(leaked));
 
   await expect(page.locator('#nr-log')).toContainText(`${leaked} leading bytes`);
-  await expect(page.locator('#nr-hint')).toContainText('32 bytes leak for ANY two messages');
+  await expect(page.locator('#nr-hint')).toContainText('unrecovered in this exercise');
 });
 
 test('a shared plaintext prefix extends the leak past the guaranteed two blocks', async ({ page }) => {
@@ -385,7 +386,7 @@ test('a shared plaintext prefix extends the leak past the guaranteed two blocks'
   expect(recovered).toBe(secret.slice(0, leaked));
 });
 
-test('fresh nonces leak nothing and say so from the measured run', async ({ page }) => {
+test('fresh nonces distinguish incidental matches from systematic cancellation', async ({ page }) => {
   await page.goto('.');
   await page.locator('#nr-fresh-btn').click();
   await expect(page.locator('#nr-output')).toBeVisible();
@@ -394,6 +395,7 @@ test('fresh nonces leak nothing and say so from the measured run', async ({ page
   await expect(verdict).toHaveClass(/ok/);
   const verdictText = (await verdict.textContent()) ?? '';
   expect(verdictText).toContain('FRESH NONCES');
+  expect(verdictText).toContain('leading match in this run');
 
   // The leaked-run figure must be the measured one, and it must be far below
   // the 32 bytes that reuse guarantees.
@@ -408,6 +410,20 @@ test('fresh nonces leak nothing and say so from the measured run', async ({ page
   const xorCt = ((await page.locator('#nr-xor-ct').textContent()) ?? '').trim();
   const xorPt = ((await page.locator('#nr-xor-pt').textContent()) ?? '').trim();
   expect(xorCt).not.toBe(xorPt);
+});
+
+test('nonce guidance limits what an unrecovered region establishes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('.');
+  const panel = page.locator('#exhibit-3');
+  await expect(panel).toContainText('Bytes outside it were not recovered by this exercise.');
+  await expect(panel).toContainText('That boundary gives no confidentiality assurance under nonce reuse.');
+  await expect(panel.getByRole('link', { name: 'RFC 10032 §9.1.1' })).toHaveAttribute('href',
+    'https://www.rfc-editor.org/rfc/rfc10032.html#section-9.1.1');
+  await expect(panel).not.toContainText('tail is protected');
+  const scan = await new AxeBuilder({ page }).include('#exhibit-3')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(scan.violations).toEqual([]);
 });
 
 // --- Exhibit 4: the birthday bound ----------------------------------------

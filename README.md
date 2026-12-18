@@ -48,11 +48,11 @@ Seven interactive exhibits go beyond a byte dump:
   round-key XOR — so "AES-based" becomes a mechanism you watch, not an assertion.
   An avalanche heatmap shows one flipped nonce bit diffusing to ~50% of the
   768-bit state across the 16 setup updates.
-- **The nonce-reuse catastrophe (Exhibit 3)** — encrypt two messages under the
-  same key+nonce and recover the secret from `C_A ⊕ C_B ⊕ A`, with the
-  genuinely-leaked prefix marked. Because AEGIS folds plaintext into its state
-  (it is not a pure stream cipher), the first two blocks always leak while the
-  tail is protected — an honest, more interesting picture than a full two-time pad.
+- **The nonce-reuse catastrophe (Exhibit 3)** — the known-message comparison
+  highlights the plaintext recovered in the exercise. The remaining bytes are
+  unrecovered in this exercise. The observed boundary gives no confidentiality
+  assurance under nonce reuse. Use a unique nonce for each encryption under the
+  same key ([RFC 10032 §9.1.1](https://www.rfc-editor.org/rfc/rfc10032.html#section-9.1.1)).
 - **Birthday-bound explorer (Exhibit 4)** — a slider comparing random-nonce
   collision probability for 96-bit vs 256-bit nonces, the reason AEGIS-256 exists.
 - **Live throughput benchmark (Exhibit 5)** and the **AEGIS family table
