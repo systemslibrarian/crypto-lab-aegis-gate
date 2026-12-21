@@ -148,3 +148,14 @@ then restores the original source and verifies the bundle hash.
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **AEGIS specification.** F. Denis, S. Lucas. The AEGIS Authenticated Encryption Algorithms. RFC 10032, 2026. [doi:10.17487/RFC10032](https://doi.org/10.17487/RFC10032). The defining algorithm reference, published as an IRTF Informational RFC.
+- **AES round component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The AES standard for the round function used inside AEGIS, a separate construction.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.17487/RFC10032",
+    "citation": "F. Denis, S. Lucas. The AEGIS Authenticated Encryption Algorithms. RFC 10032, 2026.",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "label": "AEGIS specification",
+    "note": "The defining algorithm reference, published as an IRTF Informational RFC."
+  },
+  {
+    "label": "AES round component",
+    "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2026-12-21",
+    "note": "The AES standard for the round function used inside AEGIS, a separate construction."
+  }
+]

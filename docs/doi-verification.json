@@ -1,0 +1,42 @@
+{
+  "checkedUtc": "2026-12-21T13:44:21.143601+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC10032",
+      "crossrefDoi": "10.17487/rfc10032",
+      "title": "The AEGIS Authenticated Encryption Algorithms",
+      "authors": [
+        "F. Denis",
+        "S. Lucas"
+      ],
+      "editors": [],
+      "year": 2026,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc10032",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC10032",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc10032.txt",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "catalogIdentityStatus": "Unresolved after bounded DOI and title searches. The related AEGIS parallelism paper is a different publication; no catalog identity assigned.",
+      "citation": "F. Denis, S. Lucas. The AEGIS Authenticated Encryption Algorithms. RFC 10032, 2026.",
+      "publicationKind": "IRTF Informational RFC; not an Internet Standard."
+    },
+    {
+      "catalogId": "CL11485",
+      "catalogRowAtCheck": 35051,
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "crossrefDoi": "10.6028/nist.fips.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2023",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
+      "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    }
+  ]
+}
