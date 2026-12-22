@@ -1036,6 +1036,71 @@ select {
   }
 }
 
+/* --- Student Challenge (the shared panel brings its own stylesheet) --- */
+.cl-hero + .challenge-callout {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  background-color: var(--bg-panel);
+}
+.challenge-callout a {
+  font-weight: 700;
+}
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--cyan);
+  --student-accent-hover: var(--cyan);
+  --student-accent-ink: #011012;
+  --student-bg: #072032;
+  --student-bg-raised: var(--bg-panel-soft);
+  --student-surface: var(--bg-panel);
+  --student-surface-2: var(--bg-panel-soft);
+  --student-surface-3: var(--line);
+  --student-border: var(--line);
+  --student-border-strong: var(--line-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--muted);
+  --student-neutral-bg: var(--bg-panel-soft);
+  --student-ok: #b7ffe0;
+  --student-ok-bg: #072d27;
+  --student-ok-ink: var(--text);
+  --student-warning: var(--gold);
+  --student-warning-bg: #2d2a07;
+  --student-alarm: #ffd5df;
+  --student-alarm-bg: #3d1220;
+  --student-alarm-ink: var(--text);
+  --student-mono: var(--mono);
+  --student-display: var(--display);
+  /* A card like the exhibits above it, in the same page column. */
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto 2rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background-color: var(--bg-panel);
+  /* Keep the heading below the sticky top bar when a link opens the panel. */
+  scroll-margin-top: 5rem;
+}
+@media (max-width: 840px) {
+  #challenge { width: min(1120px, 100% - 1rem); }
+}
+@media (max-width: 560px) {
+  #challenge { padding: 0.85rem; }
+}
+/* The page styles every <code> as a chip in some places. Inside the panel's code boxes and game record that adds a second box. */
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+/* The page paints every button with a gradient image, which would hide the panel's own button colours. */
+#challenge button { background-image: none; }
+/* Many code fonts draw ->, <= and == as one sign, which a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* A game's result can name 96 bytes in hex, one long word. Let it wrap on a phone. */
+#challenge .verdict :is(strong, p) { overflow-wrap: anywhere; }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

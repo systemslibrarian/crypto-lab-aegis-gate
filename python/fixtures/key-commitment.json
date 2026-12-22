@@ -1,0 +1,83 @@
+{
+  "source": "RFC 10032 (Appendix A.1 AESRound, A.3.1 Update, A.3.4 and A.3.6 encryption vectors); the fixed game below",
+  "computed_with": "libsodium crypto_aead_aegis256 (inside the PyNaCl 1.6.2 wheel, 256-bit tag) made the game's ciphertext and tag and decided every accepted/refused value; a separate scratch AEGIS-256, checked against RFC 10032 A.3, found the steering data and the differing blocks. Neither the lab's code nor the kit's code was used.",
+  "aes_round": {
+    "source": "RFC 10032 Appendix A.1: AESRound(in, rk) = out, so AESRound(in, 0) = out xor rk",
+    "in": "000102030405060708090a0b0c0d0e0f",
+    "rk": "101112131415161718191a1b1c1d1e1f",
+    "out": "7a7b4e5638782546a8c0477a3b813f43"
+  },
+  "update": {
+    "source": "RFC 10032 Appendix A.3.1",
+    "S": [
+      "1fa1207ed76c86f2c4bb40e8b395b43e",
+      "b44c375e6c1e1978db64bcd12e9e332f",
+      "0dab84bfa9f0226432ff630f233d4e5b",
+      "d7ef65c9b93e8ee60c75161407b066e7",
+      "a760bb3da073fbd92bdc24734b1f56fb",
+      "a828a18d6a964497ac6e7e53c5f55c73"
+    ],
+    "M": "b165617ed04ab738afb2612c6d18a1ec",
+    "after": [
+      "e6bc643bae82dfa3d991b1b323839dcd",
+      "648578232ba0f2f0a3677f617dc052c3",
+      "ea788e0e572044a46059212dd007a789",
+      "2f1498ae19b80da13fba698f088a8590",
+      "a54c2ee95e8c2a2c3dae2ec743ae6b86",
+      "a3240fceb68e32d5d114df1b5363ab67"
+    ]
+  },
+  "rfc_vectors": [
+    {
+      "name": "RFC 10032 A.3.4 (Test Vector 3)",
+      "key": "1001000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "1000020000000000000000000000000000000000000000000000000000000000",
+      "ad": "0001020304050607",
+      "msg": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "ct": "f373079ed84b2709faee373584585d60accd191db310ef5d8b11833df9dec711",
+      "tag256": "b7d28d0c3c0ebd409fd22b44160503073a547412da0854bfb9723020dab8da1a"
+    },
+    {
+      "name": "RFC 10032 A.3.6 (Test Vector 5)",
+      "key": "1001000000000000000000000000000000000000000000000000000000000000",
+      "nonce": "1000020000000000000000000000000000000000000000000000000000000000",
+      "ad": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20212223242526272829",
+      "msg": "101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031323334353637",
+      "ct": "57754a7d09963e7c787583a2e7b859bb24fa1e04d49fd550b2511a358e3bca252a9b1b8b30cc4a67",
+      "tag256": "a3aca270c006094d71c20e6910b5161c0826df233d08919a566ec2c05990f734"
+    }
+  ],
+  "game": {
+    "key_a": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "key_b": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "nonce": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+    "ad_a": "030a11181f262d343b424950575e656c737a81888f969da4abb2b9c0c7ced5dce3eaf1f8ff060d141b222930373e454c535a61686f767d848b9299a0a7aeb5bcc3cad1d8dfe6edf4fb020910171e252c333a41484f565d646b727980878e959c",
+    "message": "4f6e6520636970686572746578742c2074776f206b6579733a20414547495321",
+    "ciphertext": "56014af2c9d1e4ed3cc6597463a20651295792e956764ec110727c5427a365c4",
+    "tag": "a073e9baee7e5dc8ccb265032cd7b0ba54bea5a3327e6c6e603b0e68cf50f338",
+    "ad_b": "ad9257b7fcc618d2ce0405195c21de3aa27f4a395d5270bb8232900f1b0a8151ad76810a0c9ae3784444d2446ae656e216f0ac92db0871a62b01dc635655a9b1d972ae40cc72a0feff72cebbd1825c8a0c7f545a98809ea1364e415cc74901fc",
+    "ad_b_only_s0": "814914c395d65b612e872dacda7eb7001ee5bd37912e54269faaf8a6ef2e738b8066765069e1c76d9051f61e5f1b7e0fa5f8442556c64f533061bb7f9f989af3fbe26f185fda2730dc31c3007a14f29820b63e9546f164a127634fbde2942fa1",
+    "differing_blocks_with_ad_a": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "differing_blocks_only_s0": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "b_accepts": {
+      "ad_b": true,
+      "ad_a": false,
+      "ad_b_only_s0": false,
+      "ad_b_plus_one_byte": false,
+      "ad_b_first_bit_flipped": false
+    }
+  }
+}

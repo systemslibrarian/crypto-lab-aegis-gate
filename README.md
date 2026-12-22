@@ -22,6 +22,11 @@ happen rather than take on trust. The same vectors are exercised in the test
 suite (`npm test`), and a guard test keeps the in-browser copy byte-identical
 to the authoritative fixture so the two cannot drift.
 
+A Python **Challenge** after the exhibits lets you build Exhibit 7's result
+yourself with fresh random keys: you steer a second key's state onto the
+sender's state with six blocks of associated data, and the page measures how
+often the lab's real decryption accepts one ciphertext under both keys.
+
 A collapsible **"New to AEAD?" primer** sits above Exhibit 1, defining
 plaintext, ciphertext, tag, nonce, and associated data in plain language —
 before any hex appears — so a newcomer has an on-ramp and a cryptographer can
@@ -77,6 +82,46 @@ Seven interactive exhibits go beyond a byte dump:
   encryptor. This is a full-robustness counterexample, not unknown-key recovery
   or a forgery against a fixed unknown key. Longer tags do not repair this
   constructed state collision. Changing a control retires the previous result.
+- **Challenge: one ciphertext, two keys** — after Exhibit 7, you write the
+  attack yourself in Python, in the page. Every game draws two new keys, and
+  your program writes the associated data that makes the second key accept the
+  first key's ciphertext and 256-bit tag. See [Challenge](#challenge-one-ciphertext-two-keys).
+
+## Challenge: one ciphertext, two keys
+
+The Challenge panel (Forge, Advanced) runs your Python in the page, in a separate worker. The
+same game is in the take-home kit: download `aegis-gate-python-kit.zip` from the panel, or use
+the `python/` folder of this repository (`python3 run_game.py starters/second_context.py`).
+
+- **What your program receives.** `def forge(oracle) -> bytes:`. Every game draws two new
+  different 32-byte keys, a 32-byte nonce, 96 bytes of associated data for the sender and a
+  32-byte message. The sender (context A) seals the message with key A and a 256-bit tag.
+  `oracle.info()` returns `key_a`, `key_b`, `nonce`, `ad_a`, `ciphertext` and `tag`. Both keys
+  are public: this is the known-key setting of key commitment. `oracle.aes_round(blocks)` returns
+  AESRound(x, 0) for each 16-byte block in a list, and `oracle.aes_round_inverse(blocks)` undoes
+  it. All three are free, up to 600 calls in one game, with at most 64 blocks per list.
+- **What it must return.** One bytes value of at most 1024 bytes: the associated data for
+  context B (key B, the same nonce).
+- **How a game is won.** The lab's own `aegis256Decrypt` accepts the same ciphertext and tag
+  under key A with the sender's associated data, and under key B with yours, and the two keys
+  differ. When B refuses, the result names the state blocks that still differ. An exception, a
+  wrong return type, a broken limit or a timeout is an error, never a win.
+- **Predicted results.** An associated-data block enters through S0 only, but after six blocks
+  S5 depends only on the first block, S4 on the first two, and so on, so six blocks (96 bytes)
+  can steer key B's state to any state, using 15 inverse rounds. The worked solution wins every
+  game (90 free calls). The starter, which sends the sender's own associated data, and the
+  control, which fixes only S0, win no game: a wrong state matches the 256-bit tag with
+  probability about 2^-256.
+- **The fix.** [RFC 10032 §9.1.2](https://www.rfc-editor.org/rfc/rfc10032.html#section-9.1.2)
+  says AEGIS is fully committing only when an attacker cannot control the associated data. For
+  protocols that need commitment it describes two fixes: hash the associated data and pass the
+  hash as the associated data, or feed the associated data into a collision-resistant key
+  derivation function that makes the key, and leave the associated data empty.
+- **The kit.** `starters/` and `solutions/` (`second_context.py`), `oracle.py` (the same rules,
+  limits and messages as the page), `run_game.py`, `labkit/aegis.py` (a small AEGIS-256 and AES
+  round for this game only, checked against RFC 10032 Appendix A), and `tests/` with
+  `fixtures/key-commitment.json`. The fixture's game was sealed and judged by libsodium's
+  AEGIS-256; both the page's unit tests and the kit's tests reproduce it.
 
 ## When to Use It
 - Understanding AES-based AEADs beyond AES-GCM and how nonce size changes deployment risk
@@ -121,12 +166,20 @@ npm run dev
 
 ```bash
 npm ci
-npm test
+npm test                          # Python kit tests, then the unit tests
 npx playwright install chromium
 npm run build
-npm run test:a11y
+npm run test:a11y                 # every browser spec, including e2e/challenge.spec.ts
 node tools/check-commitment-mutations.mjs
+npm run test:challenge-mutations  # deliberate mistakes in the Challenge game
 ```
+
+`npm test` runs 12 Python kit tests and 104 unit tests in 13 files, among them 8 for the
+Challenge game (`test/key-commitment-challenge.test.ts`). The browser suite has 40 tests,
+12 of them in `e2e/challenge.spec.ts`; the accessibility gate also scans a finished and a
+stopped Challenge. `npm run test:challenge-mutations` makes 47 deliberate mistakes in
+`src/challenge/key-commitment.ts`, one at a time, and requires the named unit test to fail for
+each.
 
 The unit suite includes the published commitment vector, both tag lengths,
 and identical-AD / tampered-AD rejection controls. Browser checks exercise the

@@ -1,0 +1,292 @@
+{
+  "recordedAt": "2026-12-22T22:49:41.358Z",
+  "testFile": "test/key-commitment-challenge.test.ts",
+  "sourceSha256": "2f2053b2eb78713ded5d25e849c7045cedb261e2be304d06f60c2e4d7464f8cc",
+  "baselineArtifactSha256": "f8c6cb3beecc1133fa27581c039d0fe52951837c5ca277a347aba10a9b38c02e",
+  "restoredArtifactSha256": "f8c6cb3beecc1133fa27581c039d0fe52951837c5ca277a347aba10a9b38c02e",
+  "mutations": [
+    {
+      "name": "context A's verdict is dropped from the win",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "346c65da7fb4fefa890c7eeab189faf8569180877d87d201d55a42255a1e2723",
+      "failedTest": "needs both acceptances and two different keys, each on its own"
+    },
+    {
+      "name": "context B's verdict is dropped from the win",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "263fdf74e9474d512ea19880a1a4e07125c2279ff49f40b9b233bc4f4244c16e",
+      "failedTest": "needs both acceptances and two different keys, each on its own"
+    },
+    {
+      "name": "two different keys are no longer needed",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "41ea4a11e1d7a17011afe5550ed2a8fa349aa6c15e5488dbedecbc7ee3d3ec4e",
+      "failedTest": "needs both acceptances and two different keys, each on its own"
+    },
+    {
+      "name": "context A is judged with the answer",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "2a687dd63540406b30876dfa14edb5ba75ac26e8c8ebe0dd9a1f352d2d03f250",
+      "failedTest": "needs both acceptances and two different keys, each on its own"
+    },
+    {
+      "name": "context B is judged with key A",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "5ddb4cece5600fb56f1e9c68411bc5af498a2112d62864116a418e1caf79f580",
+      "failedTest": "needs both acceptances and two different keys, each on its own"
+    },
+    {
+      "name": "equal keys count as different",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "e74be4565c1ae11b02d0cb39cf781729aaea92fa69b3401fa6209af3afaea4bf",
+      "failedTest": "needs both acceptances and two different keys, each on its own"
+    },
+    {
+      "name": "byte comparison looks only at the lengths",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "dfa155456f99cd50e5b5cd0ca63f9d3b15d0d176da508373cc15d15b97bf2c9d",
+      "failedTest": "needs both acceptances and two different keys, each on its own"
+    },
+    {
+      "name": "the game is judged with a 128-bit tag",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "d911a27aa7ae314484b4ce236b9a9133c82ae9cdeed3c8b6d96fa9a3a9fdfe7b",
+      "failedTest": "reproduces the RFC 10032 round, update and 256-bit tags and judges the libsodium game as published"
+    },
+    {
+      "name": "the round helper adds a round key",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "563b5c94ba789bcbb7447b20ed7548b04788cb744bc97d65f499e8e0aa7d4c7b",
+      "failedTest": "reproduces the RFC 10032 round, update and 256-bit tags and judges the libsodium game as published"
+    },
+    {
+      "name": "the inverse round mixes one byte wrongly",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "9845db6a93b1f9f36baf25f340308a6e884fe46b65701a2dc418561943239aa2",
+      "failedTest": "reproduces the RFC 10032 round, update and 256-bit tags and judges the libsodium game as published"
+    },
+    {
+      "name": "the inverse round shifts the rows the wrong way",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "3e4438257d825548c8e14b1c9e21db71bf01cbbee69d0a6d47b19fc16261291f",
+      "failedTest": "reproduces the RFC 10032 round, update and 256-bit tags and judges the libsodium game as published"
+    },
+    {
+      "name": "the inverse round skips the S-box",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "0c59b5488f9ff63d0a0fe6b4157dc2a6e1278a89dbf32cad7f3021cdfb1fa2e7",
+      "failedTest": "reproduces the RFC 10032 round, update and 256-bit tags and judges the libsodium game as published"
+    },
+    {
+      "name": "the inverse helper runs the forward round",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "bc54530a98b598fcb7afea331c5154f4237ee2f73b0b4a9a13cc9ffdebd0ab6c",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "the round helper runs the inverse",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "13cf1ba164815a2c74e5df8304f97c290a84e89bcf3e13ae270abd8e46416a37",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "key A is the same in every game",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "d2e3dfc4a8baeef168a3dd4124368c479ad0802b85b7d1ab507df61d95321aa6",
+      "failedTest": "draws new keys, a new nonce, new associated data and a new message for every game"
+    },
+    {
+      "name": "key B is the same in every game",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "a755b68aba598948a01d57f91cd2d9c19f76c83ff7929159ac4fd6c525a888fd",
+      "failedTest": "draws new keys, a new nonce, new associated data and a new message for every game"
+    },
+    {
+      "name": "the nonce is the same in every game",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "011fe8a651f93a26bdcd7f992e65cd8c9f6b4064b2205e2f07bf98f68fb7118a",
+      "failedTest": "draws new keys, a new nonce, new associated data and a new message for every game"
+    },
+    {
+      "name": "the sender's associated data is the same in every game",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "6572a49eebd56c53a02d0ebdf50fd61987b4e2673202deab8c82e9d04c677cc5",
+      "failedTest": "draws new keys, a new nonce, new associated data and a new message for every game"
+    },
+    {
+      "name": "the message is the same in every game",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "30268123702abb9bc8d552b4d02bf5575767ad767b2054ca74bbabcff2591f88",
+      "failedTest": "draws new keys, a new nonce, new associated data and a new message for every game"
+    },
+    {
+      "name": "key B may equal key A",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "ee2a736b12f47f3a21440de43dfc0d0258a499ef337a49489837b11e8f25a001",
+      "failedTest": "draws new keys, a new nonce, new associated data and a new message for every game"
+    },
+    {
+      "name": "the sender seals with key B",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "3883fe78ed40f89df93295dcf85b0fb2283165db7bc0c9f29dca065a885daa92",
+      "failedTest": "is won by steering in fresh games and never by fixing S0 alone or by the sender's own data"
+    },
+    {
+      "name": "the sender uses only five blocks of associated data",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "cf9c82e91a611c11478d4c6f4e074125d31fa3f06be5b8e7ceba4c1c91d58823",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() hides key B",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "1819724bbd5e54471b4d7aa75236ad66816bcb9398d256c1b685c753781bb1bc",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong tag",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "fa00600e19f1295eecfc05fae4ef2e48368f26cc172ad6a57854dcc6f0cfc222",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() gives key B as key A",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "d61864ec847e4ca0ac384ea175820974914b67d193d2eb5014aee0b1cee39e9c",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong nonce",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "af6a79d9d6decdf5ebe3e0b66b838fe033daa36e8f07d5e5cc08ea2f8d271499",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong sender's associated data",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "59fb5a3d303088297838e7e6ae7d75d2ec8fc95c68fb1f6515acfcd0c87703d7",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() gives the wrong ciphertext",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "a38a21c29648418d455fa7b0bb40ab5410f4149f67907baa6c851a7c26473eab",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "info() also gives the message",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "5290a6fa434abf5004c6af66b528144ef990e9bb874c0ec31eaa71b55e10146f",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "one more free call than the page says",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "92da59783975a5051fa3979d9d6e004c775abaa0b0822a86f562cd23355f828e",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "dde48727e95c01b89663e88f35c4bd2774064ae79408097f51e1550dbefb646c",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "one more block per call than the page says",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "dc549aa7029d7934e5bb25717c29c500d37657e1fcc7651eb9c9f9d21d383ca8",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "the block limit is not enforced",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "281be5be17893fb6dc3397c674b3b02a0917845c1c51c8276d6513db48a091cc",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "a longer answer than the page says",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "78401344b3d2dc815f044659ca1351cded796ce0b8d592911d3872caf96c01ff",
+      "failedTest": "pins the sizes, the limits and the values that info() discloses"
+    },
+    {
+      "name": "the answer length is not enforced",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "2ea5ba59b65a58afb4cd330a57e53777b8b2f4a24046757fa28143c2d5accfd4",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "a single block passes as a list",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "ab1ba26042616e8b27d7bafb68c3814ce085511c318e23f8339b6d610a32daee",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "an empty list is accepted",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "45a7cc3ecabaf9225a346a8e35dfd4e18ac09b496f46fa42d8b2cfdac31860d0",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "a short block is accepted",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "3d98879cc6168ba5a43646e4e7641ad12a0e2c436d39162f7359977f6a947276",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "f06ef423ca7e8fdf10899dd9a2483037155b960badc83605a807084743bf0eb5",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "text is quietly turned into bytes",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "f64b8ce6a44172d851845b137c98bfee2cedcfd3e448cbbb14ffabe063cc7355",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "a pair is quietly read as its first value",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "af14ec1a443ea88d27a2d3bcc60dcadece3b0504155209fd4daae0fd0d1b653e",
+      "failedTest": "stops the game on a wrong return type, a bad helper call or too many calls"
+    },
+    {
+      "name": "a fault of the game is blamed on the student's data",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "2d7562b4d1673ca0b58e6c693c6eaede173f7b64f96d397882a2b1da86c4dcc1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a wrong length is reported as different blocks",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "78228a400146d7eac651585779bcc9db244aff6e608555cd7eea53966a4d4393",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the differing blocks are not named",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "539eefc355cdfc13e47385a86078bf616ba335c892efa0cdc142ec1b4a3f1978",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the state check compares only S0",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "27687954a108f719be8a9aa04481a17f2ec923b1c846bbd16dc0fb3f7d8f199a",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record reports context B's verdict for A",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "77b652044da42430ace0318b414a52f786956bd5603f396e948f49a9f271514e",
+      "failedTest": "records both decisions and the differing blocks with the result"
+    },
+    {
+      "name": "the record drops the differing blocks",
+      "file": "src/challenge/key-commitment.ts",
+      "artifactSha256": "d1df809f7be5444ad4eb54e3869910819deffb5379ddd8fb58328bc6b14d6bd5",
+      "failedTest": "records both decisions and the differing blocks with the result"
+    }
+  ],
+  "allKilled": true
+}

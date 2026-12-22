@@ -1,5 +1,6 @@
 import './style.css';
 import { commitmentHtml, mountCommitment } from './commitment-ui';
+import { mountAegisChallenge } from './student-challenge';
 
 import {
   type AegisState,
@@ -141,6 +142,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <p class="cl-hero-why-text">AEGIS-256's 256-bit nonce and one-time nonce discipline are what keep it secure at wire speed. Reuse a key+nonce pair and confidentiality and forgery-resistance collapse &mdash; Exhibit 3 shows the wreckage.</p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
     <div class="hero-strip">
       <div class="warning">Nonce reuse is catastrophic. Never encrypt two messages with the same key+nonce pair &mdash; Exhibit 3 shows you exactly why.</div>
       <div id="conformance" class="conformance" role="status" aria-live="polite">
@@ -361,6 +363,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </section>
     ${commitmentHtml}
   </main>
+  <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 <footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;font-family:ui-monospace,Menlo,Consolas,monospace">
   <div><strong>Related demos:</strong> <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/" style="color:#35d6bb">aes-modes</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-ascon/" style="color:#35d6bb">ascon</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/" style="color:#35d6bb">chacha20-stream</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/" style="color:#35d6bb">shadow-vault</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/" style="color:#35d6bb">nonce-guard</a></div>
   <div style="margin-top:.5rem"><a href="https://github.com/systemslibrarian/crypto-lab-aegis-gate" style="color:#35d6bb">Source on GitHub</a> &middot; <a href="https://crypto-lab.systemslibrarian.dev/" style="color:#35d6bb">More crypto-lab demos</a></div>
@@ -1022,3 +1025,17 @@ if (Object.keys(shared).length > 0) {
 
 renderState(null);
 renderBirthday();
+
+const challenge = document.getElementById('challenge');
+if (challenge) {
+  mountAegisChallenge(challenge);
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    challenge.scrollIntoView({ block: 'start' });
+  };
+  openOldLinks();
+  window.addEventListener('hashchange', openOldLinks);
+}

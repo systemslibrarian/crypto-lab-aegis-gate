@@ -129,7 +129,7 @@ describe('app boot', () => {
 
     const verdict = document.querySelector('#nr-verdict');
     expect(verdict?.className).toContain('ok');
-    expect(verdict?.textContent).toContain('leaked run: 0 bytes');
+    expect(verdict?.textContent).toContain('leading match in this run: 0 bytes');
     // No leaked (marked) run at all with fresh nonces.
     expect(document.querySelector('#nr-recovered mark')).toBeNull();
   });
