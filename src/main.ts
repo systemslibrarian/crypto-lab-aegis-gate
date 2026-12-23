@@ -143,6 +143,18 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </aside>
     </header>
     <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Key / Nonce / Message</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> The AEGIS State Machine</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> The Nonce-Reuse Catastrophe</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Why AEGIS Over AES-GCM?</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Live Throughput Benchmark</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> Why This Matters</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-7"><span class="exhibit-strip-num" aria-hidden="true">07</span> One ciphertext, two keys</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</a></li>
+      </ol>
+    </nav>
     <div class="hero-strip">
       <div class="warning">Nonce reuse is catastrophic. Never encrypt two messages with the same key+nonce pair &mdash; Exhibit 3 shows you exactly why.</div>
       <div id="conformance" class="conformance" role="status" aria-live="polite">
@@ -362,13 +374,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </ul>
     </section>
     ${commitmentHtml}
+    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
   </main>
-  <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-<footer style="margin-top:3rem;padding:2rem 1rem;border-top:1px solid rgba(128,128,128,.25);text-align:center;font-size:.85rem;line-height:1.9;font-family:ui-monospace,Menlo,Consolas,monospace">
-  <div><strong>Related demos:</strong> <a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/" style="color:#35d6bb">aes-modes</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-ascon/" style="color:#35d6bb">ascon</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/" style="color:#35d6bb">chacha20-stream</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/" style="color:#35d6bb">shadow-vault</a> &middot; <a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/" style="color:#35d6bb">nonce-guard</a></div>
-  <div style="margin-top:.5rem"><a href="https://github.com/systemslibrarian/crypto-lab-aegis-gate" style="color:#35d6bb">Source on GitHub</a> &middot; <a href="https://crypto-lab.systemslibrarian.dev/" style="color:#35d6bb">More crypto-lab demos</a></div>
-  <div style="margin-top:.75rem;color:var(--muted)">&ldquo;So whether you eat or drink or whatever you do, do it all for the glory of God.&rdquo; &mdash; 1 Corinthians 10:31</div>
-</footer>
 `;
 
 const keyInput = must<HTMLTextAreaElement>('#key-input');
@@ -1039,3 +1046,31 @@ if (challenge) {
   openOldLinks();
   window.addEventListener('hashchange', openOldLinks);
 }
+
+// The exhibit strip underlines the exhibit being read: the last one whose top has
+// passed just under the sticky top bar (each section's scroll-margin-top is 5rem).
+function trackExhibitStrip(): void {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let frame = 0;
+  const update = (): void => {
+    frame = 0;
+    let current = -1;
+    targets.forEach((target, index) => {
+      if (target && target.getBoundingClientRect().top <= 96) current = index;
+    });
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+}
+trackExhibitStrip();
