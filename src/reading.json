@@ -8,11 +8,59 @@
     "note": "The defining algorithm reference, published as an IRTF Informational RFC."
   },
   {
+    "label": "Original AEGIS paper",
+    "citation": "Hongjun Wu, Bart Preneel. AEGIS: A Fast Authenticated Encryption Algorithm. Selected Areas in Cryptography – SAC 2013, Springer, 2014, pp. 185-201.",
+    "doi": "10.1007/978-3-662-43414-7_10",
+    "catalogId": "CL2728",
+    "checkedUtc": "2026-12-23",
+    "note": "The designers' paper that introduced AEGIS, including AEGIS-256 with its six-block state updated by AES rounds, the state that Exhibit 2 steps through; use RFC 10032 for current parameters such as the 256-bit tag."
+  },
+  {
     "label": "AES round component",
     "citation": "National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023.",
     "doi": "10.6028/NIST.FIPS.197-upd1",
     "catalogId": "CL11485",
     "checkedUtc": "2026-12-21",
     "note": "The AES standard for the round function used inside AEGIS, a separate construction."
+  },
+  {
+    "label": "Nonce reuse in CAESAR candidates",
+    "citation": "Serge Vaudenay, Damian Vizár. Can Caesar Beat Galois? Robustness of CAESAR Candidates Against Nonce Reusing and High Data Complexity Attacks. Applied Cryptography and Network Security – ACNS 2018, Springer, 2018, pp. 476-494.",
+    "doi": "10.1007/978-3-319-93387-0_25",
+    "catalogId": "CL20458",
+    "checkedUtc": "2026-12-23",
+    "note": "Asks whether the candidates of CAESAR, the competition whose final portfolio includes AEGIS, are more robust than GCM when nonces are reused or the attacker has very large amounts of data; Exhibit 3 shows the keystream leak when AEGIS-256 reuses a key and nonce."
+  },
+  {
+    "label": "Cache-timing attacks on AES",
+    "citation": "Dag Arne Osvik, Adi Shamir, Eran Tromer. Cache Attacks and Countermeasures: The Case of AES. Topics in Cryptology – CT-RSA 2006, Springer, 2005, pp. 1-20.",
+    "doi": "10.1007/11605805_1",
+    "catalogId": "EP2005-0271",
+    "checkedUtc": "2026-12-23",
+    "note": "Attacks on AES software through the state of the CPU cache, with countermeasures; background to Exhibit 5's warning that the teaching AES round indexes its substitution table with a state byte and so cannot claim constant-time execution."
+  },
+  {
+    "label": "Linear keystream biases in AEGIS",
+    "citation": "Maria Eichlseder, Marcel Nageler, Robert Primas. Analyzing the Linear Keystream Biases in AEGIS. IACR Transactions on Symmetric Cryptology 2019(4), 2020, pp. 348-368.",
+    "doi": "10.46586/tosc.v2019.i4.348-368",
+    "catalogId": "EP2019-1372",
+    "checkedUtc": "2026-12-23",
+    "note": "Improves the linear keystream approximations that Minaud found in 2014, which for AEGIS-256 still need very large amounts of data, and proves bounds for single linear characteristics; Exhibit 6's linear-bias note is drawn from this paper."
+  },
+  {
+    "label": "Key robustness for authenticated encryption",
+    "citation": "Pooya Farshim, Claudio Orlandi, Răzvan Roşie. Security of Symmetric Primitives under Incorrect Usage of Keys. IACR Transactions on Symmetric Cryptology 2017(1), 2017, pp. 449-473.",
+    "doi": "10.46586/tosc.v2017.i1.449-473",
+    "catalogId": "CL122",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines key robustness, under which no ciphertext is valid under two different keys, and shows that ordinary AE security does not imply it when keys are known or chosen by the adversary: the reason Exhibit 7 does not contradict AEGIS's fixed-key authenticity."
+  },
+  {
+    "label": "Key-committing attack on AEGIS",
+    "citation": "Patrick Derbez, Pierre-Alain Fouque, Takanori Isobe, Mostafizar Rahman, André Schrottenloher. Key Committing Attacks against AES-based AEAD Schemes. IACR Transactions on Symmetric Cryptology 2024(1), 2024, pp. 135-157.",
+    "doi": "10.46586/tosc.v2024.i1.135-157",
+    "catalogId": "CL011",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that AEGIS is not fully committing, with an attack on all its variants in the FROB game, verified experimentally: one ciphertext decrypts under two different sets of key and associated data. Exhibit 7 replays the paper's AEGIS-256 vector, and the Challenge asks you to rebuild the attack."
   }
 ]

@@ -37,6 +37,109 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/197/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.197-upd1",
       "note": "Catalog year is 2001; the DOI and official source identify the 2023 update. The catalog was not edited."
+    },
+    {
+      "doi": "10.1007/978-3-662-43414-7_10",
+      "title": "AEGIS: A Fast Authenticated Encryption Algorithm",
+      "authors": [
+        "Hongjun Wu",
+        "Bart Preneel"
+      ],
+      "year": 2014,
+      "venue": "Selected Areas in Cryptography – SAC 2013",
+      "pages": "185-201",
+      "catalogId": "CL2728",
+      "citation": "Hongjun Wu, Bart Preneel. AEGIS: A Fast Authenticated Encryption Algorithm. Selected Areas in Cryptography – SAC 2013, Springer, 2014, pp. 185-201.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-43414-7_10",
+      "catalogYearAtCheck": 2013,
+      "editionNote": "The catalog gives the conference year, 2013; OpenAlex gives 2014, the year the SAC 2013 proceedings were published (2014-05-21). Title and first author match."
+    },
+    {
+      "doi": "10.1007/978-3-319-93387-0_25",
+      "title": "Can Caesar Beat Galois? Robustness of CAESAR Candidates Against Nonce Reusing and High Data Complexity Attacks",
+      "authors": [
+        "Serge Vaudenay",
+        "Damian Vizár"
+      ],
+      "year": 2018,
+      "venue": "Applied Cryptography and Network Security – ACNS 2018",
+      "pages": "476-494",
+      "catalogId": "CL20458",
+      "citation": "Serge Vaudenay, Damian Vizár. Can Caesar Beat Galois? Robustness of CAESAR Candidates Against Nonce Reusing and High Data Complexity Attacks. Applied Cryptography and Network Security – ACNS 2018, Springer, 2018, pp. 476-494.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-93387-0_25"
+    },
+    {
+      "doi": "10.1007/11605805_1",
+      "title": "Cache Attacks and Countermeasures: The Case of AES",
+      "authors": [
+        "Dag Arne Osvik",
+        "Adi Shamir",
+        "Eran Tromer"
+      ],
+      "year": 2005,
+      "venue": "Topics in Cryptology – CT-RSA 2006",
+      "pages": "1-20",
+      "catalogId": "EP2005-0271",
+      "citation": "Dag Arne Osvik, Adi Shamir, Eran Tromer. Cache Attacks and Countermeasures: The Case of AES. Topics in Cryptology – CT-RSA 2006, Springer, 2005, pp. 1-20.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11605805_1"
+    },
+    {
+      "doi": "10.46586/tosc.v2019.i4.348-368",
+      "title": "Analyzing the Linear Keystream Biases in AEGIS",
+      "authors": [
+        "Maria Eichlseder",
+        "Marcel Nageler",
+        "Robert Primas"
+      ],
+      "year": 2020,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "issue": "2019(4)",
+      "pages": "348-368",
+      "catalogId": "EP2019-1372",
+      "citation": "Maria Eichlseder, Marcel Nageler, Robert Primas. Analyzing the Linear Keystream Biases in AEGIS. IACR Transactions on Symmetric Cryptology 2019(4), 2020, pp. 348-368.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2019.i4.348-368",
+      "catalogYearAtCheck": 2019,
+      "editionNote": "The catalog gives the volume year, 2019; OpenAlex gives 2020, the publication date of issue 2019(4) (2020-01-31). Title and first author match."
+    },
+    {
+      "doi": "10.46586/tosc.v2017.i1.449-473",
+      "title": "Security of Symmetric Primitives under Incorrect Usage of Keys",
+      "authors": [
+        "Pooya Farshim",
+        "Claudio Orlandi",
+        "Răzvan Roşie"
+      ],
+      "year": 2017,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "issue": "2017(1)",
+      "pages": "449-473",
+      "catalogId": "CL122",
+      "citation": "Pooya Farshim, Claudio Orlandi, Răzvan Roşie. Security of Symmetric Primitives under Incorrect Usage of Keys. IACR Transactions on Symmetric Cryptology 2017(1), 2017, pp. 449-473.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2017.i1.449-473"
+    },
+    {
+      "doi": "10.46586/tosc.v2024.i1.135-157",
+      "title": "Key Committing Attacks against AES-based AEAD Schemes",
+      "authors": [
+        "Patrick Derbez",
+        "Pierre-Alain Fouque",
+        "Takanori Isobe",
+        "Mostafizar Rahman",
+        "André Schrottenloher"
+      ],
+      "year": 2024,
+      "venue": "IACR Transactions on Symmetric Cryptology",
+      "issue": "2024(1)",
+      "pages": "135-157",
+      "catalogId": "CL011",
+      "citation": "Patrick Derbez, Pierre-Alain Fouque, Takanori Isobe, Mostafizar Rahman, André Schrottenloher. Key Committing Attacks against AES-based AEAD Schemes. IACR Transactions on Symmetric Cryptology 2024(1), 2024, pp. 135-157.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2024.i1.135-157"
     }
   ]
 }

@@ -189,13 +189,6 @@ runner independently breaks authentication, state differences, and the negative
 claim, requiring each owning browser assertion to fail after a successful build,
 then restores the original source and verifies the bundle hash.
 
-## Related Demos
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — AES block cipher modes and AEAD (GCM/CCM) behavior.
-- [crypto-lab-ascon](https://systemslibrarian.github.io/crypto-lab-ascon/) — lightweight sponge-based AEAD, the NIST Lightweight Cryptography standard.
-- [crypto-lab-chacha20-stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) — ARX stream cipher and the danger of nonce reuse.
-- [crypto-lab-shadow-vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) — ChaCha20-Poly1305 authenticated encryption.
-- [crypto-lab-nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) — AES-GCM-SIV nonce-misuse-resistant AEAD.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -206,9 +199,29 @@ then restores the original source and verifies the bundle hash.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **AEGIS specification.** F. Denis, S. Lucas. The AEGIS Authenticated Encryption Algorithms. RFC 10032, 2026. [doi:10.17487/RFC10032](https://doi.org/10.17487/RFC10032). The defining algorithm reference, published as an IRTF Informational RFC.
+- **Original AEGIS paper.** Hongjun Wu, Bart Preneel. AEGIS: A Fast Authenticated Encryption Algorithm. Selected Areas in Cryptography – SAC 2013, Springer, 2014, pp. 185-201. [doi:10.1007/978-3-662-43414-7_10](https://doi.org/10.1007/978-3-662-43414-7_10). The designers' paper that introduced AEGIS, including AEGIS-256 with its six-block state updated by AES rounds, the state that Exhibit 2 steps through; use RFC 10032 for current parameters such as the 256-bit tag.
 - **AES round component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). The AES standard for the round function used inside AEGIS, a separate construction.
+- **Nonce reuse in CAESAR candidates.** Serge Vaudenay, Damian Vizár. Can Caesar Beat Galois? Robustness of CAESAR Candidates Against Nonce Reusing and High Data Complexity Attacks. Applied Cryptography and Network Security – ACNS 2018, Springer, 2018, pp. 476-494. [doi:10.1007/978-3-319-93387-0_25](https://doi.org/10.1007/978-3-319-93387-0_25). Asks whether the candidates of CAESAR, the competition whose final portfolio includes AEGIS, are more robust than GCM when nonces are reused or the attacker has very large amounts of data; Exhibit 3 shows the keystream leak when AEGIS-256 reuses a key and nonce.
+- **Cache-timing attacks on AES.** Dag Arne Osvik, Adi Shamir, Eran Tromer. Cache Attacks and Countermeasures: The Case of AES. Topics in Cryptology – CT-RSA 2006, Springer, 2005, pp. 1-20. [doi:10.1007/11605805_1](https://doi.org/10.1007/11605805_1). Attacks on AES software through the state of the CPU cache, with countermeasures; background to Exhibit 5's warning that the teaching AES round indexes its substitution table with a state byte and so cannot claim constant-time execution.
+- **Linear keystream biases in AEGIS.** Maria Eichlseder, Marcel Nageler, Robert Primas. Analyzing the Linear Keystream Biases in AEGIS. IACR Transactions on Symmetric Cryptology 2019(4), 2020, pp. 348-368. [doi:10.46586/tosc.v2019.i4.348-368](https://doi.org/10.46586/tosc.v2019.i4.348-368). Improves the linear keystream approximations that Minaud found in 2014, which for AEGIS-256 still need very large amounts of data, and proves bounds for single linear characteristics; Exhibit 6's linear-bias note is drawn from this paper.
+- **Key robustness for authenticated encryption.** Pooya Farshim, Claudio Orlandi, Răzvan Roşie. Security of Symmetric Primitives under Incorrect Usage of Keys. IACR Transactions on Symmetric Cryptology 2017(1), 2017, pp. 449-473. [doi:10.46586/tosc.v2017.i1.449-473](https://doi.org/10.46586/tosc.v2017.i1.449-473). Defines key robustness, under which no ciphertext is valid under two different keys, and shows that ordinary AE security does not imply it when keys are known or chosen by the adversary: the reason Exhibit 7 does not contradict AEGIS's fixed-key authenticity.
+- **Key-committing attack on AEGIS.** Patrick Derbez, Pierre-Alain Fouque, Takanori Isobe, Mostafizar Rahman, André Schrottenloher. Key Committing Attacks against AES-based AEAD Schemes. IACR Transactions on Symmetric Cryptology 2024(1), 2024, pp. 135-157. [doi:10.46586/tosc.v2024.i1.135-157](https://doi.org/10.46586/tosc.v2024.i1.135-157). Shows that AEGIS is not fully committing, with an attack on all its variants in the FROB game, verified experimentally: one ciphertext decrypts under two different sets of key and associated data. Exhibit 7 replays the paper's AEGIS-256 vector, and the Challenge asks you to rebuild the attack.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Ascon](https://systemslibrarian.github.io/crypto-lab-ascon/)
+- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
+- [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+
+<!-- END GENERATED RELATED DEMOS -->

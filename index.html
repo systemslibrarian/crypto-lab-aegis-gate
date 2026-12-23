@@ -138,14 +138,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications for the cryptographic components and comparisons named below.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>AEGIS specification.</strong> F. Denis, S. Lucas. The AEGIS Authenticated Encryption Algorithms. RFC 10032, 2026. <a href="https://doi.org/10.17487/RFC10032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC10032</a>. The defining algorithm reference, published as an IRTF Informational RFC.</li>
-      <li role="listitem"><strong>AES round component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The AES standard for the round function used inside AEGIS, a separate construction.</li>
+      <li><strong>AEGIS specification.</strong> F. Denis, S. Lucas. The AEGIS Authenticated Encryption Algorithms. RFC 10032, 2026. <a href="https://doi.org/10.17487/RFC10032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC10032</a>. The defining algorithm reference, published as an IRTF Informational RFC.</li>
+      <li><strong>Original AEGIS paper.</strong> Hongjun Wu, Bart Preneel. AEGIS: A Fast Authenticated Encryption Algorithm. Selected Areas in Cryptography – SAC 2013, Springer, 2014, pp. 185-201. <a href="https://doi.org/10.1007/978-3-662-43414-7_10" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-43414-7_10</a>. The designers&#39; paper that introduced AEGIS, including AEGIS-256 with its six-block state updated by AES rounds, the state that Exhibit 2 steps through; use RFC 10032 for current parameters such as the 256-bit tag.</li>
+      <li><strong>AES round component.</strong> National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated 2023. <a href="https://doi.org/10.6028/NIST.FIPS.197-upd1" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.197-upd1</a>. The AES standard for the round function used inside AEGIS, a separate construction.</li>
+      <li><strong>Nonce reuse in CAESAR candidates.</strong> Serge Vaudenay, Damian Vizár. Can Caesar Beat Galois? Robustness of CAESAR Candidates Against Nonce Reusing and High Data Complexity Attacks. Applied Cryptography and Network Security – ACNS 2018, Springer, 2018, pp. 476-494. <a href="https://doi.org/10.1007/978-3-319-93387-0_25" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-319-93387-0_25</a>. Asks whether the candidates of CAESAR, the competition whose final portfolio includes AEGIS, are more robust than GCM when nonces are reused or the attacker has very large amounts of data; Exhibit 3 shows the keystream leak when AEGIS-256 reuses a key and nonce.</li>
+      <li><strong>Cache-timing attacks on AES.</strong> Dag Arne Osvik, Adi Shamir, Eran Tromer. Cache Attacks and Countermeasures: The Case of AES. Topics in Cryptology – CT-RSA 2006, Springer, 2005, pp. 1-20. <a href="https://doi.org/10.1007/11605805_1" target="_blank" rel="noopener noreferrer">doi:10.1007/11605805_1</a>. Attacks on AES software through the state of the CPU cache, with countermeasures; background to Exhibit 5&#39;s warning that the teaching AES round indexes its substitution table with a state byte and so cannot claim constant-time execution.</li>
+      <li><strong>Linear keystream biases in AEGIS.</strong> Maria Eichlseder, Marcel Nageler, Robert Primas. Analyzing the Linear Keystream Biases in AEGIS. IACR Transactions on Symmetric Cryptology 2019(4), 2020, pp. 348-368. <a href="https://doi.org/10.46586/tosc.v2019.i4.348-368" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2019.i4.348-368</a>. Improves the linear keystream approximations that Minaud found in 2014, which for AEGIS-256 still need very large amounts of data, and proves bounds for single linear characteristics; Exhibit 6&#39;s linear-bias note is drawn from this paper.</li>
+      <li><strong>Key robustness for authenticated encryption.</strong> Pooya Farshim, Claudio Orlandi, Răzvan Roşie. Security of Symmetric Primitives under Incorrect Usage of Keys. IACR Transactions on Symmetric Cryptology 2017(1), 2017, pp. 449-473. <a href="https://doi.org/10.46586/tosc.v2017.i1.449-473" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2017.i1.449-473</a>. Defines key robustness, under which no ciphertext is valid under two different keys, and shows that ordinary AE security does not imply it when keys are known or chosen by the adversary: the reason Exhibit 7 does not contradict AEGIS&#39;s fixed-key authenticity.</li>
+      <li><strong>Key-committing attack on AEGIS.</strong> Patrick Derbez, Pierre-Alain Fouque, Takanori Isobe, Mostafizar Rahman, André Schrottenloher. Key Committing Attacks against AES-based AEAD Schemes. IACR Transactions on Symmetric Cryptology 2024(1), 2024, pp. 135-157. <a href="https://doi.org/10.46586/tosc.v2024.i1.135-157" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2024.i1.135-157</a>. Shows that AEGIS is not fully committing, with an attack on all its variants in the FROB game, verified experimentally: one ciphertext decrypts under two different sets of key and associated data. Exhibit 7 replays the paper&#39;s AEGIS-256 vector, and the Challenge asks you to rebuild the attack.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-aes-modes/">AES Modes</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ascon/">Ascon</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-chacha20-stream/">ChaCha20 Stream</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/">Shadow Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-guard/">Nonce Guard</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <script type="module" src="/src/main.ts"></script>
   </body>
