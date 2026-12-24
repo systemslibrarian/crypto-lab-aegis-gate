@@ -174,7 +174,7 @@ node tools/check-commitment-mutations.mjs
 npm run test:challenge-mutations  # deliberate mistakes in the Challenge game
 ```
 
-`npm test` runs 12 Python kit tests and 104 unit tests in 13 files, among them 8 for the
+`npm test` runs 19 Python kit tests and 104 unit tests in 13 files, among them 8 for the
 Challenge game (`test/key-commitment-challenge.test.ts`). The browser suite has 40 tests,
 12 of them in `e2e/challenge.spec.ts`; the accessibility gate also scans a finished and a
 stopped Challenge. `npm run test:challenge-mutations` makes 47 deliberate mistakes in
