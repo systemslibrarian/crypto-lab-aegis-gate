@@ -467,6 +467,14 @@ test('birthday explorer shows the 96-bit vs 256-bit nonce gap', async ({ page })
   expect(exp96Mid).toBeGreaterThan(exp256Mid);
   // 256 - 96 = 160 bits of headroom, exactly.
   expect(exp256Mid - exp96Mid).toBeCloseTo(-160, 0);
+
+  // The table says what RFC 10032 section 9.1.1 says about random nonces, and links to it.
+  const randomNonceRow = page.locator('#exhibit-4 tbody tr').filter({ hasText: 'Random nonce safety' });
+  const aegisCell = randomNonceRow.locator('td').nth(1);
+  await expect(aegisCell).toContainText('No practical limit');
+  await expect(aegisCell.locator('a')).toHaveAttribute('href', /rfc10032\.html#section-9\.1\.1$/);
+  await expect(page.locator('body')).not.toContainText('Indefinite');
+  await expect(page.locator('body')).not.toContainText('practically forever');
 });
 
 // --- Exhibit 5: the benchmark ---------------------------------------------
@@ -592,6 +600,7 @@ test('the comparison distinguishes throughput, implementation timing and key len
   await expect(securityNote).toContainText('aggregated across keys');
   await expect(securityNote).toContainText('not practical key recovery');
   await expect(securityNote).toContainText('linear-hull effects');
+  await expect(securityNote).toContainText('The benchmark in Exhibit 5 measures speed');
   await expect(securityNote.locator('a[href="https://eprint.iacr.org/2019/1372"]')).toHaveCount(1);
 
   const diagnostic = page.locator('#failure-diagnostic-note');

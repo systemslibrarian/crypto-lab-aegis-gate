@@ -59,7 +59,7 @@ Seven interactive exhibits go beyond a byte dump:
   assurance under nonce reuse. Use a unique nonce for each encryption under the
   same key ([RFC 10032 §9.1.1](https://www.rfc-editor.org/rfc/rfc10032.html#section-9.1.1)).
 - **Birthday-bound explorer (Exhibit 4)** — a slider comparing random-nonce
-  collision probability for 96-bit vs 256-bit nonces, the reason AEGIS-256 exists.
+  collision probability for 96-bit vs 256-bit nonces, one reason to choose AEGIS-256.
 - **Live throughput benchmark (Exhibit 5)** and the **AEGIS family table
   (Exhibit 6)** covering AEGIS-128L, 256, and the 128X/256X parallel variants. The benchmark compares two implementations on the current device. The teaching AES round uses a state byte to index its substitution table. Its memory accesses depend on that state, and a throughput measurement cannot establish constant-time execution. The AES-GCM row calls Web Crypto, which may use hardware instructions. [Teaching AES round](src/aes.ts) and [benchmark](src/benchmark.ts).
   [Bitslicing the AEGIS](https://eprint.iacr.org/2026/1338) describes a
